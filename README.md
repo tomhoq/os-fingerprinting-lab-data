@@ -3,7 +3,7 @@
 Packet captures from eight virtual machines with known operating systems, each
 browsing the web for a few rounds, plus one labelled record per outgoing TCP
 connection. They were collected for the passive OS fingerprinting work in
-[tomhoq/OS-fingerprinting](https://github.com/tomhoq/OS-fingerprinting) and serve as
+[tomhoq/telltale](https://github.com/tomhoq/telltale) and serve as
 its lab test set.
 
 ## Contents
