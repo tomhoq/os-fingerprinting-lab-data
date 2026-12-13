@@ -8,17 +8,24 @@ its lab test set.
 
 ## Contents
 
-| Capture | OS | Kernel / build | Browser | Labelled connections |
-|---|---|---|---|---|
-| `raw/debian12-a` | Debian GNU/Linux 12 (bookworm) | 6.1.0-51-cloud-amd64 | Chrome | 6056 |
-| `raw/fedora44-a` | Fedora Linux 44 (Cloud Edition) | 7.1.6-201.fc44 | Chrome | 2351 |
-| `raw/ubuntu2604-a` | Ubuntu 26.04 LTS | 7.0.0-28-generic | Chrome | 6835 |
-| `raw/macos15-a` | macOS 15.8.2 | Darwin 24.6.0 | Safari | 5219 |
-| `raw/macos26-a` | macOS 26.6.2 | Darwin 25.6.0 | Safari | 4145 |
-| `raw/server2019-a` | Windows Server 2019 Standard | build 17763 | Chrome | 6791 |
-| `raw/server2022-a` | Windows Server 2022 Standard | build 20348 | Chrome | 5424 |
-| `raw/server2025-a` | Windows Server 2025 Standard | build 26100 | Edge | 3528 |
-| `ipv6_first_run/ubuntu2604-a` | Ubuntu 26.04 LTS, an earlier run with IPv6 | 7.0.0-28-generic | Chrome | none |
+| Capture | OS | Kernel / build | Browser | Hosted on | Labelled connections |
+|---|---|---|---|---|---|
+| `raw/debian12-a` | Debian GNU/Linux 12 (bookworm) | 6.1.0-51-cloud-amd64 | Chrome | OVHcloud Public Cloud | 6056 |
+| `raw/fedora44-a` | Fedora Linux 44 (Cloud Edition) | 7.1.6-201.fc44 | Chrome | OVHcloud Public Cloud | 2351 |
+| `raw/ubuntu2604-a` | Ubuntu 26.04 LTS | 7.0.0-28-generic | Chrome | OVHcloud Public Cloud | 6835 |
+| `raw/macos15-a` | macOS 15.8.2 | Darwin 24.6.0 | Safari | GitHub Actions runner | 5219 |
+| `raw/macos26-a` | macOS 26.6.2 | Darwin 25.6.0 | Safari | GitHub Actions runner | 4145 |
+| `raw/server2019-a` | Windows Server 2019 Standard | build 17763 | Chrome | OVHcloud Public Cloud | 6791 |
+| `raw/server2022-a` | Windows Server 2022 Standard | build 20348 | Chrome | OVHcloud Public Cloud | 5424 |
+| `raw/server2025-a` | Windows Server 2025 Standard | build 26100 | Edge | OVHcloud Public Cloud | 3528 |
+| `ipv6_first_run/ubuntu2604-a` | Ubuntu 26.04 LTS, an earlier run with IPv6 | 7.0.0-28-generic | Chrome | OVHcloud Public Cloud | none |
+
+The Linux and Windows machines are KVM virtual machines in OVHcloud's Public
+Cloud, installed from the provider's stock images, each with its own public
+IPv4 address. The macOS machines are GitHub-hosted GitHub Actions runners on
+Apple silicon, using GitHub's macOS 15 and macOS 26 runner images. Every
+machine kept its image's default TCP/IP settings (no VPN, no proxy, MTU 1500)
+and traffic was captured inside the guest, not on the hypervisor.
 
 All runs are IPv4 only except `ipv6_first_run`. They were captured between
 2026-10-30 and 2026-11-01.
